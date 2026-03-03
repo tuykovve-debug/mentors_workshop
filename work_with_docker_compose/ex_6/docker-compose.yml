@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  jupyter:
+    image: jupyter/base-notebook:latest
+    container_name: jupyter_local
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work  # папка на хосте для хранения ноутбуков
+    environment:
+      - JUPYTER_TOKEN=mysecret  # токен для входа
+      - TZ=Europe/Moscow
+    networks:
+      - jupyter-net
+
+networks:
+  jupyter-net:
+    driver: bridge
